@@ -57,8 +57,6 @@ public static class ProgramRgf
                   .AddJwtBearer(options =>
                    {
                        builder.Configuration.Bind($"JwtBearerOptions:{provider}", options);
-                       // IDX10500: Signature validation failed. No security keys were provided to validate the signature.
-                       options.TokenValidationParameters.SignatureValidator = (token, parameters) => new Microsoft.IdentityModel.JsonWebTokens.JsonWebToken(token);
                    });
         }
 
