@@ -19,7 +19,7 @@ try
     builder.Services.AddDatabaseDeveloperPageExceptionFilter();
     builder.Services.AddControllersWithViews();
 
-    builder.AddRGF(allowSingleUserModeFromConfiguration: false);
+    builder.AddRGF(allowSingleUserModeFromConfiguration: true, useLegacyAspNetIdentity: true);
     builder.AddAspNetIdentity();
     builder.AddBaseDbContext();
 
