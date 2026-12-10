@@ -62,7 +62,7 @@ public static class ProgramRgf
 
         builder.Services.AddControllersWithViews();
 
-        builder.AddRGFWithRecroby();
+        builder.AddRGFWithRecroby(allowSingleUserModeFromConfiguration: false);
         builder.AddBaseDbContext();
 
         return builder;
