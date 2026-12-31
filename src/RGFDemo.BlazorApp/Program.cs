@@ -45,7 +45,7 @@ try
     builder.AddRgfBlazorServerProxyOpenIdConnectRazorComponents();
     builder.AddRgfBlazorServerProxyOpenIdConnectHost();
 
-    builder.Services.AddUserInfoServices(builder.Configuration);
+    builder.Services.AddUserInfoServices();
 
     var enforceProductionReadiness = builder.IsRecrovitOpenIdConnectProductionReadinessEnforced();
     if (enforceProductionReadiness)
@@ -74,7 +74,6 @@ try
     // Configure the HTTP request pipeline.
     if (app.Environment.IsDevelopment())
     {
-        builder.Configuration.AddUserSecrets<Program>();
         app.UseWebAssemblyDebugging();
     }
     else

@@ -1,36 +1,4 @@
 <Solution>
-  <Folder Name="/External/">
-    <Project Path="../Recrovit.AspNetCore.Authentication.OpenIdConnect/src/Recrovit.AspNetCore.Authentication.OpenIdConnect.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../Recrovit.AspNetCore.Components.Routing/src/Recrovit.AspNetCore.Components.Routing.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Abstraction/RGF.Abstraction.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Blazor.RgfApexCharts/RGF.Blazor.RgfApexCharts.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Client.Blazor.Host.OpenIdConnect/RGF.Client.Blazor.Host.OpenIdConnect.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Client.Blazor.SessionAuth/RGF.Client.Blazor.SessionAuth.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Client.Blazor.UI/RGF.Client.Blazor.UI.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Client.Blazor/RGF.Client.Blazor.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-client/src/RGF.Client/RGF.Client.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-    <Project Path="../rgf-core/src/RGF.Core.csproj">
-      <Build Solution="Release|*" Project="false" />
-    </Project>
-  </Folder>
   <Folder Name="/IDP/">
     <Project Path="IDP/RGF.Demo.IDP/src/RGF.Demo.IDP.csproj" />
   </Folder>

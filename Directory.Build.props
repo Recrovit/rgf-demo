@@ -14,6 +14,7 @@
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
     <LocalRgfCore>$(MSBuildThisFileDirectory)..\rgf-core\src\RGF.Core.csproj</LocalRgfCore>
+    <LocalRgfRecroby>$(MSBuildThisFileDirectory)..\rgf-recroby\src\RGF.Recroby.csproj</LocalRgfRecroby>
     <LocalRgfClient>$(MSBuildThisFileDirectory)..\rgf-client\src\</LocalRgfClient>
     <LocalRgfAbstractionProject>$(LocalRgfClient)RGF.Abstraction\RGF.Abstraction.csproj</LocalRgfAbstractionProject>
     <LocalRgfClientUiProject>$(LocalRgfClient)RGF.Client.Blazor.UI\RGF.Client.Blazor.UI.csproj</LocalRgfClientUiProject>
@@ -24,16 +25,15 @@
   <!-- Common Project Metadata -->
   <PropertyGroup>
     <Product>RecroGrid Framework Demo</Product>
-    <!--<Description>RecroGrid Framework Client - Blazor - UI</Description>-->
     <Company>Recrovit Kft.</Company>
     <Authors>$(Company)</Authors>
-    <Copyright>Copyright (c) 2026 Recrovit Kft.</Copyright>
+    <Copyright>Copyright (c) Recrovit Kft.</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
 
   <!-- Versioning -->
   <PropertyGroup>
-    <Version>10.3.0</Version>
+    <Version>10.4.0</Version>
     <FileVersion>$(Version).1$([System.DateTime]::Now.ToString("MMdd"))</FileVersion>
     <InformationalVersion>$(FileVersion)</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>

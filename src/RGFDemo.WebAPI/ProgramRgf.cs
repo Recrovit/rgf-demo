@@ -1,8 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Recrovit.RecroGridFramework.Extensions;
 using Recrovit.RecroGridFramework.AI.Recroby.Extensions;
+using Recrovit.RecroGridFramework.Extensions;
 using RGFDemo.Database.Area.RGF.DbModel;
-using System.IdentityModel.Tokens.Jwt;
 
 namespace RGFDemo.WebAPI;
 
@@ -20,7 +19,7 @@ public static class ProgramRgf
             }
             if (liveHost)
             {
-                // A teszt saját folyamatában a titkok betöltése után is rögzített beállítások szükségesek.
+                // Apply the test settings after loading user secrets so they take precedence in this process.
                 builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
                     ["JwtBearerOptions:Provider"] = "Duende",
@@ -51,7 +50,6 @@ public static class ProgramRgf
             });
 
             var provider = builder.Configuration.GetValue("JwtBearerOptions:Provider", "Duende");
-            JwtSecurityTokenHandler.DefaultInboundClaimTypeMap.Clear();
 
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                   .AddJwtBearer(options =>

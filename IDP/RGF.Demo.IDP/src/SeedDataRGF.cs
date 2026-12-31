@@ -10,6 +10,11 @@ namespace RGF.Demo.IDP;
 
 public class SeedDataRGF
 {
+#if DEBUG
+    // A stable subject lets the Web API identify the demo administrator across fresh IDP installations.
+    private const string AdminSubject = "b627b498-2cae-41c1-8c3d-028d709f0f15";
+#endif
+
     public static async Task EnsureSeedDataAsync(WebApplication app)
     {
         using (var scope = app.Services.GetRequiredService<IServiceScopeFactory>().CreateScope())
@@ -24,7 +29,14 @@ public class SeedDataRGF
             await CreateRoleAsync(roleMgr, "Users");
             await CreateRoleAsync(roleMgr, "Role1");
 
-            await CreateUserAsync(userMgr, "admin", "admin@rgf.demo", new[] { "Administrators" });
+            string? adminSubject = null;
+#if DEBUG
+            if (app.Environment.IsDevelopment())
+            {
+                adminSubject = AdminSubject;
+            }
+#endif
+            await CreateUserAsync(userMgr, "admin", "admin@rgf.demo", new[] { "Administrators" }, adminSubject);
             await CreateUserAsync(userMgr, "user1", "user1@rgf.demo", new[] { "Users", "Role1" });
             await CreateUserAsync(userMgr, "user2", "user2@rgf.demo", new[] { "Users" });
             await CreateUserAsync(userMgr, "user3", "user3@rgf.demo", new[] { "Users" });
@@ -33,7 +45,7 @@ public class SeedDataRGF
 
     private static async Task<string> CreateRoleAsync(RoleManager<IdentityRole> roleMgr, string roleName)
     {
-        var role = roleMgr.FindByNameAsync(roleName).Result;
+        var role = await roleMgr.FindByNameAsync(roleName);
         if (role == null)
         {
             role = new IdentityRole(roleName)
@@ -49,9 +61,13 @@ public class SeedDataRGF
         return role.Id;
     }
 
-    private static async Task CreateUserAsync(UserManager<ApplicationUser> userMgr, string username, string email, string[] roles)
+    private static async Task CreateUserAsync(UserManager<ApplicationUser> userMgr, string username, string email, string[] roles, string? subject = null)
     {
-        var user = userMgr.FindByNameAsync(username).Result;
+        var user = await userMgr.FindByNameAsync(username);
+        if (user != null && subject != null && user.Id != subject)
+        {
+            Log.Warning("Existing demo admin has a different subject. Its ID is preserved. Check the RGF identity association before using Recroby.");
+        }
         if (user == null)
         {
             user = new ApplicationUser
@@ -60,6 +76,10 @@ public class SeedDataRGF
                 Email = email,
                 EmailConfirmed = true,
             };
+            if (subject != null)
+            {
+                user.Id = subject;
+            }
             var result = await userMgr.CreateAsync(user, "rgfdemo");
             if (!result.Succeeded)
             {

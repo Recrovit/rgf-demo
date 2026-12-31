@@ -434,3 +434,4 @@ FodyWeavers.xsd
 **/wwwroot/rgf/**
 **/Recrovit.RGF.license
 **/RGF.Demo.IDP/keys
+/.codex-logs

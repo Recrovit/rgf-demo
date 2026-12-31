@@ -14,7 +14,7 @@
     [Parameter, EditorRequired]
     public Type MenuComponentType { get; set; } = null!;
 
-#pragma warning disable CS0612 // A régi UI-csomagok ezt a kapcsolót használják a felső menü megjelenítéséhez.
+#pragma warning disable CS0612 // Legacy UI packages use this flag to display the top menu.
     private readonly RgfMenuParameters _menuParameters = new() { Navbar = true };
 #pragma warning restore CS0612
 

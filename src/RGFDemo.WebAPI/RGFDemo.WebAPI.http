@@ -1,6 +1,6 @@
-@RGFDemo.WebAPI_HostAddress = http://localhost:5247
+@RGFDemo.WebAPI_HostAddress = https://localhost:11913
 
-GET {{RGFDemo.WebAPI_HostAddress}}/weatherforecast/
+GET {{RGFDemo.WebAPI_HostAddress}}/api/rgf/capabilities
 Accept: application/json
 
 ###

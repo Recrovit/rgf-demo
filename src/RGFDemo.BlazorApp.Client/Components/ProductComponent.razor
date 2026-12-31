@@ -1,5 +1,6 @@
 ﻿@using Recrovit.RecroGridFramework.Client.Blazor.Parameters
 @using Recrovit.RecroGridFramework.Client.Blazor.UI.Components
+@using ScDemo.Northwind
 
 <EntityComponent @ref="_productRef" EntityParameters="ProductEntityParameters">
     <ToolbarTemplate>
@@ -11,7 +12,7 @@
 @code {
 
     [Parameter]
-    public RgfEntityParameters EntityParameters { get; set; } = new RgfEntityParameters("RG_Product_1");
+    public RgfEntityParameters EntityParameters { get; set; } = new RgfEntityParameters(NorthwindEntityKeys.Product);
 
     public RgfEntityParameters ProductEntityParameters
     {

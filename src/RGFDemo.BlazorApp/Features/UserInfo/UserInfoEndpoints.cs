@@ -1,6 +1,4 @@
 using Recrovit.AspNetCore.Authentication.OpenIdConnect.Configuration;
-using Recrovit.RecroGridFramework.Client.Blazor.SessionAuth.Proxy;
-using Recrovit.RecroGridFramework.Client.Services;
 using RGFDemo.BlazorApp.Client.Services;
 using System.Security.Claims;
 
@@ -11,22 +9,20 @@ public static class UserInfoEndpoints
     /// <summary>
     /// Registers application-specific downstream clients and services.
     /// </summary>
-    public static IServiceCollection AddUserInfoServices(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    public static IServiceCollection AddUserInfoServices(this IServiceCollection services)
     {
-        services.AddHttpClient<UserInfoDownstreamClient, UserInfoDownstreamClient>((serviceProvider, client) =>
+        services.AddHttpClient<UserInfoDownstreamClient>((serviceProvider, client) =>
         {
             var api = serviceProvider.GetRequiredService<DownstreamApiCatalog>().GetRequired(UserInfoDownstreamClient.DownstreamApiName);
             client.BaseAddress = new Uri(api.BaseUrl);
+        })
+        .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+        {
+            UseCookies = false,
+            AllowAutoRedirect = false
         });
         services.AddScoped<UserInfoService>();
-
-        services.AddHttpClient<IUserInfoApiClient, UserInfoApiClient>(httpClient =>
-        {
-            httpClient.BaseAddress = new Uri(ApiService.BaseAddress);
-        })
-        .AddHttpMessageHandler<RgfServerProxyAuthCookieHandler>();
+        services.AddScoped<IUserInfoApiClient, UserInfoApiClient>();
 
         return services;
     }

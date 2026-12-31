@@ -27,4 +27,8 @@
     <ProjectReference Include="..\..\src\RGFDemo.Database\RGFDemo.Database.csproj" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <None Update="App_Data\Recrovit.RGF\Import\**\*.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

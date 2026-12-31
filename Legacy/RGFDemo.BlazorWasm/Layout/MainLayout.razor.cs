@@ -13,6 +13,7 @@ using Recrovit.RecroGridFramework.Client.Blazor.TelerikUI;
 #endif
 using Recrovit.RecroGridFramework.Client.Blazor.UI;
 using RGFDemo.BlazorWasm.Components;
+using ScDemo.Northwind;
 
 namespace RGFDemo.BlazorWasm.Layout;
 
@@ -179,8 +180,7 @@ public partial class MainLayout
 
     public static void RegisterEntityComponent()
     {
-        RgfBlazorConfiguration.RegisterEntityComponent<ProductComponent>("RG_Product_1");
-        //RgfBlazorConfiguration.RegisterEntityComponent<OrderComponent>("RG_Orders_1");
-        RgfBlazorConfiguration.RegisterEntityComponent<OrderDetailsComponent>("RG_OrderDetails_1");
+        RgfBlazorConfiguration.RegisterEntityComponent<ProductComponent>(NorthwindEntityKeys.Product);
+        RgfBlazorConfiguration.RegisterEntityComponent<OrderDetailsComponent>(NorthwindEntityKeys.OrderDetail);
     }
 }

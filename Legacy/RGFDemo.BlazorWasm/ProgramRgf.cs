@@ -16,9 +16,7 @@ public static class ProgramRgf
             builder.Configuration.Bind($"Oidc:{provider}:ProviderOptions", options.ProviderOptions);
         });
 
-        var loggerFactory = builder.Services.BuildServiceProvider().GetRequiredService<ILoggerFactory>();
-        var logger = loggerFactory.CreateLogger<Program>();
-        builder.Services.AddRgfBlazorWasmBearerServices(builder.Configuration, logger);
+        builder.Services.AddRgfBlazorWasmBearerServices(builder.Configuration);
 
 #if DevExpressEnabled
         builder.Services.AddDevExpressBlazor(configure => configure.BootstrapVersion = DevExpress.Blazor.BootstrapVersion.v5);

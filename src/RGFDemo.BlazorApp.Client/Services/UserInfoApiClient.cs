@@ -1,14 +1,15 @@
 using System.Net;
 using System.Net.Http.Json;
 using RGFDemo.BlazorApp.Client.Models;
+using Recrovit.RecroGridFramework.Client.Blazor.Services;
 
 namespace RGFDemo.BlazorApp.Client.Services;
 
-public sealed class UserInfoApiClient(HttpClient httpClient) : IUserInfoApiClient
+public sealed class UserInfoApiClient(IHostApiInvoker hostApi) : IUserInfoApiClient
 {
     public async Task<UserInfoDto> GetAsync(CancellationToken cancellationToken = default)
     {
-        using var response = await httpClient.GetAsync("/api/userinfo", cancellationToken);
+        using var response = await hostApi.GetAsync("/api/userinfo", cancellationToken);
 
         if (response.StatusCode is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden)
         {

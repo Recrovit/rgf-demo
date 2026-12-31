@@ -1,5 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
-<PropertyGroup>
+  <PropertyGroup>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
@@ -23,7 +23,18 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RGFDemo.Database\RGFDemo.Database.csproj" />
-    <ProjectReference Include="..\..\..\rgf-recroby\src\RGF.Recroby.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(LocalRgfRecroby)')">
+    <ProjectReference Include="$(LocalRgfRecroby)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="!Exists('$(LocalRgfRecroby)')">
+    <PackageReference Include="Recrovit.RecroGridFramework.AI.Recroby" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <None Update="App_Data\Recrovit.RGF\Import\RGF.Base\*\Custom.sql" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

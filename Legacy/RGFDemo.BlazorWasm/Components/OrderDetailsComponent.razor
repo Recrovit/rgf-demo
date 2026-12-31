@@ -1,5 +1,5 @@
 ﻿@using Recrovit.RecroGridFramework.Client.Blazor.Parameters
-@using Recrovit.RecroGridFramework.Client.Blazor.UI.Components
+@using ScDemo.Northwind
 
 <EntityComponent EntityParameters="EntityParameters">
 </EntityComponent>
@@ -7,7 +7,7 @@
 @code {
 
     [Parameter]
-    public RgfEntityParameters EntityParameters { get; set; } = new RgfEntityParameters("RG_OrderDetails_1");
+    public RgfEntityParameters EntityParameters { get; set; } = new RgfEntityParameters(NorthwindEntityKeys.OrderDetail);
 
     private RenderFragment CustomFormItem(RgfFormItemParameters param) =>
         @<input id="customRange1" @bind="param.ItemData.StringValue" type="range" class="form-range" min="0" max="1" step="0.01"

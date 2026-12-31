@@ -5,6 +5,10 @@
     <PackageReference Include="Oracle.EntityFrameworkCore" Version="10.23.26400" />
   </ItemGroup>
 
+  <PropertyGroup>
+    <RGFCustomSql>false</RGFCustomSql>
+  </PropertyGroup>
+
   <ItemGroup Condition="Exists('$(LocalRgfCore)')">
     <ProjectReference Include="$(LocalRgfCore)" />
   </ItemGroup>

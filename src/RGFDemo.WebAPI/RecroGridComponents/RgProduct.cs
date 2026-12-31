@@ -26,7 +26,7 @@ public partial class RgProduct : RGFDemoRgBase<Product>
             switch (args.FunctionName)
             {
                 case "perm":
-                    var permission = RecroSec.GetPermissionsForUser(tracking.UserId, "RG_Product", null, dataRec);
+                    var permission = RecroSec.GetPermissionsForUser(tracking.UserId, nameof(RgProduct), null, dataRec);
                     messages.AddInfo(permission.CRUD);
                     break;
             }
@@ -34,7 +34,7 @@ public partial class RgProduct : RGFDemoRgBase<Product>
         switch (args.FunctionName)
         {
             case "custom":
-                var permission1 = RecroSec.GetPermissionsForUser(tracking.UserId, "RG_Product", null, dataRec);
+                var permission1 = RecroSec.GetPermissionsForUser(tracking.UserId, nameof(RgProduct), null, dataRec);
                 messages.AddInfo(permission1.GetPermission("Custom") ? "yes" : "no");
                 break;
         }
