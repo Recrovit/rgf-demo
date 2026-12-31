@@ -1,4 +1,4 @@
-"""Black-box Debug smoke test for the prebuilt Windows demo, using Chrome and Playwright."""
+"""Black-box smoke test for the prebuilt Windows demo, using Chrome and Playwright."""
 
 import argparse
 import json
@@ -78,9 +78,9 @@ def listening(port):
 
 
 @contextmanager
-def service(directory, name, port, env, logs):
+def service(directory, name, port, env, logs, configuration):
     with (logs / f"{name}.log").open("w") as log:
-        proc = subprocess.Popen(["dotnet", f"bin/Debug/net10.0/{name}.dll", "--urls", f"https://localhost:{port}"],
+        proc = subprocess.Popen(["dotnet", f"bin/{configuration}/net10.0/{name}.dll", "--urls", f"https://localhost:{port}"],
                                 cwd=ROOT / directory, env=env, stdout=log, stderr=subprocess.STDOUT)
         try:
             for _ in range(300):
@@ -98,12 +98,12 @@ def service(directory, name, port, env, logs):
 
 
 @contextmanager
-def demo(env, logs):
+def demo(env, logs, configuration):
     if any(listening(port) for _, _, port in SERVICES):
         raise RuntimeError("The demo ports must be free.")
     with ExitStack() as stack:
         for directory, name, port in SERVICES:
-            stack.enter_context(service(directory, name, port, env, logs))
+            stack.enter_context(service(directory, name, port, env, logs, configuration))
         yield
 
 
@@ -126,12 +126,12 @@ def ask(page, expected):
     page.get_by_text(expected, exact=False).first.wait_for()
 
 
-def check(browser, env, logs, provider, admin_first):
+def check(browser, env, logs, provider, admin_first, configuration):
     # Use the local Responses API for both runs, including the rejected placeholder key.
     env[AI + "Type"] = "OpenAICompatible"
     env[AI + "Endpoint"] = f"http://127.0.0.1:{provider.server_port}/v1"
     env[AI + "ApiKey"] = "<YOUR_OPENAI_API_KEY>"
-    with demo(env, logs):
+    with demo(env, logs, configuration):
         page = browser.new_page()
         page.goto(URL)
         assert page.evaluate("async () => (await fetch('/api/userinfo')).status") == 401
@@ -175,7 +175,7 @@ def check(browser, env, logs, provider, admin_first):
 
     provider.calls.clear()
     env[AI + "ApiKey"] = LOCAL_KEY
-    with demo(env, logs):
+    with demo(env, logs, configuration):
         page = sign_in(browser, "admin")
         ask(page, "Local test response")
         assert provider.calls == [MODEL_CALL] * 2, provider.calls
@@ -237,11 +237,11 @@ def check_oracle_schema(connection):
                 raise RuntimeError("The Oracle schema is not empty. No tables were changed.")
 
 
-def check_mvc(browser, env, logs):
+def check_mvc(browser, env, logs, configuration):
     if listening(11913):
         raise RuntimeError("Stop the Web API and MVC before the manual initialization test.")
     env["Recrovit__RecroSec__SingleUserMode"] = "true"
-    with service("Legacy/RGFDemo.MVC", "RGF.Demo.MVC", 11913, env, logs):
+    with service("Legacy/RGFDemo.MVC", "RGF.Demo.MVC", 11913, env, logs, configuration):
         page = browser.new_page()
         page.goto("https://localhost:11913/RGF/Admin/InitDatabase")
         page.locator("#initdatabase").click()
@@ -260,6 +260,8 @@ def check_mvc(browser, env, logs):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--configuration", choices=["Debug", "Release"], default="Debug",
+                        help="Build configuration of the prebuilt applications (default: Debug).")
     parser.add_argument("--database", choices=["SQLServer", "PostgreSQL", "Oracle26"], default="SQLServer")
     parser.add_argument("--admin-first", action="store_true")
     parser.add_argument("--mvc", action="store_true")
@@ -270,7 +272,7 @@ def main():
     if args.database == "Oracle26" and not args.oracle_prepared:
         parser.error("Prepare an empty Oracle demo schema and confirm with --oracle-prepared.")
     run_id = uuid.uuid4().hex[:12]
-    print(f"Testing {args.database}, run {run_id}", flush=True)
+    print(f"Testing {args.database} in {args.configuration}, run {run_id}", flush=True)
     env = test_environment(args.database, run_id, args.mvc)
     if args.database == "Oracle26":
         check_oracle_schema(env["ConnectionStrings__Oracle26"])
@@ -279,11 +281,11 @@ def main():
         env["APPDATA"] = temp
         with pw.chromium.launch(channel="chrome") as browser:
             if args.mvc:
-                check_mvc(browser, env, Path(temp))
+                check_mvc(browser, env, Path(temp), args.configuration)
             else:
                 with local_provider() as provider:
-                    check(browser, env, Path(temp), provider, args.admin_first)
-    print("Debug smoke test passed.")
+                    check(browser, env, Path(temp), provider, args.admin_first, args.configuration)
+    print(f"{args.configuration} smoke test passed.")
 
 
 if __name__ == "__main__":

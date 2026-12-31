@@ -61,9 +61,9 @@ The guides on [creating the backend API](https://recrovit.github.io/recrogrid-fr
 
 ## Run the Blazor demo locally
 
-The Debug demo requires Windows, Visual Studio with .NET 10 web development support and IIS Express, the .NET 10 SDK, trusted local HTTPS certificates and the default SQL Server LocalDB instance (`MSSQLLocalDB`). Ports 11900, 11913 and 44316 must be available.
+The local demo requires Windows, Visual Studio with .NET 10 web development support and IIS Express, the .NET 10 SDK, trusted local HTTPS certificates and the default SQL Server LocalDB instance (`MSSQLLocalDB`). Ports 11900, 11913 and 44316 must be available.
 
-The entry point for a fresh clone is `rgf-demo.slnx` in Visual Studio with **Debug** selected. The launch profiles in each project's `Properties/launchSettings.json` set the environment to `Development` and supply the local HTTPS addresses. The default LocalDB setup requires no configuration changes.
+The entry point for a fresh clone is `rgf-demo.slnx` in Visual Studio with **Debug** or **Release** selected. Both build configurations use the same local launch profiles. The profiles in each project's `Properties/launchSettings.json` set the runtime environment to `Development` and supply the local HTTPS addresses. The default LocalDB setup requires no configuration changes.
 
 In Solution Explorer, **Debug → Start New Instance** on a project's context menu starts it with the selected profile. The three projects start separately in the order below. Each service must finish initializing before the next one starts and remain running throughout the session.
 
@@ -91,7 +91,7 @@ Older IDP databases may have a different administrator subject. In that case, th
 
 ### Source dependencies
 
-In Debug, Visual Studio and the .NET CLI use the same reference rules. The demo projects check for local projects in adjacent `rgf-core`, `rgf-client` and `rgf-recroby` checkouts. Each missing project reference falls back to the corresponding NuGet package.
+In Debug, the demo projects check for local projects in adjacent `rgf-core`, `rgf-client` and `rgf-recroby` checkouts. Each missing project reference falls back to the corresponding NuGet package. Release uses the NuGet package references.
 
 The `rgf-demo.slnx` solution contains only projects from this repository. With only `rgf-demo` cloned, `dotnet build rgf-demo.slnx --configuration Debug -m:1` builds the entire solution using NuGet packages.
 
@@ -101,7 +101,7 @@ RGF Core and Recroby can also use sibling `rgf-legacy` and `recrovit-ai` project
 
 The IDP uses `ConnectionStrings:DefaultConnection` for `RGF.Demo.IDP`. The Web API uses `ConnectionStrings:SQLServer` for `RGFDemo`. Each setting belongs in the corresponding project's configuration. Changes to the host address also require matching redirect URIs in the IDP client registration, the host proxy address and the API's allowed origins.
 
-### Debug database imports
+### Local database imports
 
 The Web API and MVC each have a `Custom.sql` entry point for SQL Server, PostgreSQL and Oracle. The Web API runs `RGFDemo/<provider>/import.sql` at startup. MVC runs `RGFDemo/<provider>/import-mvc.sql` during manual initialization on a separate database. Both use the shared Northwind data, entity metadata, translations and dashboards from `RGFDemo.Database`.
 
@@ -113,11 +113,11 @@ The Blazor host and Web API use the local Duende issuer `https://localhost:11900
 
 ### Optional browser test
 
-From the repository root, `python tests/debug_smoke.py` runs the browser test against the Debug builds of the three applications. The test requires Python 3.11+, the Playwright Python package, Chrome and free demo ports. A running `MSSQLLocalDB` instance is required for the Blazor demo's IDP and for MVC with SQL Server.
+From the repository root, `python tests/debug_smoke.py` runs the browser test against prebuilt Debug binaries. The `--configuration Release` option selects prebuilt Release binaries. Both configurations run in `Development`. The test requires Python 3.11+, the Playwright Python package, Chrome and free demo ports. A running `MSSQLLocalDB` instance is required for the Blazor demo's IDP and for MVC with SQL Server.
 
 The Blazor test starts the three applications separately on Kestrel and checks login, profile retrieval, both dashboards, order detail validation and Products. By default, `user1` signs in first. The `--admin-first` option starts with `admin`. A local simulator rejects the placeholder key on the first run. After a restart with a local test key, the test verifies that `admin` can use Recroby and that requests from `user1` never reach the provider. No OpenAI key is required.
 
-The `--mvc` option runs only the manual initialization test against the Debug build of `RGF.Demo.MVC`. The test expects the default `import-mvc.sql` path with entity imports enabled and checks that the Recroby initialization script is skipped.
+The `--mvc` option runs only the manual initialization test against the selected build of `RGF.Demo.MVC`. The test expects the default `import-mvc.sql` path with entity imports enabled and checks that the Recroby initialization script is skipped.
 
 Each run prints a unique ID and leaves the test databases in place.
 

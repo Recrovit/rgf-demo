@@ -10,10 +10,8 @@ namespace RGF.Demo.IDP;
 
 public class SeedDataRGF
 {
-#if DEBUG
     // A stable subject lets the Web API identify the demo administrator across fresh IDP installations.
     private const string AdminSubject = "b627b498-2cae-41c1-8c3d-028d709f0f15";
-#endif
 
     public static async Task EnsureSeedDataAsync(WebApplication app)
     {
@@ -29,13 +27,7 @@ public class SeedDataRGF
             await CreateRoleAsync(roleMgr, "Users");
             await CreateRoleAsync(roleMgr, "Role1");
 
-            string? adminSubject = null;
-#if DEBUG
-            if (app.Environment.IsDevelopment())
-            {
-                adminSubject = AdminSubject;
-            }
-#endif
+            var adminSubject = app.Environment.IsDevelopment() ? AdminSubject : null;
             await CreateUserAsync(userMgr, "admin", "admin@rgf.demo", new[] { "Administrators" }, adminSubject);
             await CreateUserAsync(userMgr, "user1", "user1@rgf.demo", new[] { "Users", "Role1" });
             await CreateUserAsync(userMgr, "user2", "user2@rgf.demo", new[] { "Users" });
